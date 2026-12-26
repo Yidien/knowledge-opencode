@@ -1,0 +1,423 @@
+/* =========================================================================
+   Git Changelog — VS Code Webview Styles
+   Design tokens: VS Code CSS variables (consistent with search/backlinks)
+   ========================================================================= */
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground, #cccccc);
+  background: var(--vscode-editor-background, #1e1e1e);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--vscode-widget-border, #333333);
+  background: var(--vscode-editorWidget-background, #252526);
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vscode-foreground, #cccccc);
+  letter-spacing: 0.02em;
+}
+
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vscode-descriptionForeground, #999);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+}
+
+.icon-btn:hover {
+  background: var(--vscode-toolbar-hoverBackground, rgba(255, 255, 255, 0.08));
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.icon-btn:active {
+  background: var(--vscode-toolbar-activeBackground, rgba(255, 255, 255, 0.12));
+}
+
+/* ---- Timeline container ---- */
+
+.timeline-container {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ---- Empty state ---- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 32px;
+  opacity: 0.6;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.empty-icon {
+  margin-bottom: 12px;
+  color: var(--vscode-descriptionForeground, #999);
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.empty-subtitle {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground, #999);
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+/* ---- Loading state ---- */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+}
+
+.loading-state.hidden {
+  display: none;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--vscode-widget-border, #333333);
+  border-top-color: var(--vscode-focusBorder, #007acc);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground, #999);
+  font-style: italic;
+}
+
+/* ---- Error state ---- */
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 32px;
+  gap: 10px;
+}
+
+.error-state.hidden {
+  display: none;
+}
+
+.error-icon {
+  font-size: 28px;
+  color: var(--vscode-inputValidation-warningForeground, #ffcc00);
+}
+
+.error-message {
+  font-size: 13px;
+  color: var(--vscode-foreground, #cccccc);
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+/* ---- Commit list ---- */
+
+.commit-list {
+  padding: 0;
+}
+
+.commit-list.hidden {
+  display: none;
+}
+
+/* ---- Timeline line ---- */
+
+.commit-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 23px;
+  bottom: 0;
+  width: 2px;
+  background: var(--vscode-widget-border, #333333);
+  z-index: 0;
+}
+
+/* ---- Commit item ---- */
+
+.commit-item {
+  position: relative;
+  padding: 12px 14px 12px 44px;
+  border-bottom: 1px solid var(--vscode-widget-border, #333333);
+  transition: background 0.1s;
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.commit-item:hover {
+  background: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.04));
+}
+
+/* Timeline dot */
+.commit-dot {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--vscode-focusBorder, #007acc);
+  border: 2px solid var(--vscode-editor-background, #1e1e1e);
+  z-index: 1;
+  transition: transform 0.15s;
+}
+
+.commit-item:hover .commit-dot {
+  transform: scale(1.2);
+}
+
+/* Commit header row */
+.commit-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.commit-hash {
+  font-family: var(--vscode-editor-font-family, 'Cascadia Code', 'Fira Code', monospace);
+  font-size: 11px;
+  color: var(--vscode-textLink-foreground, #3794ff);
+  background: rgba(55, 148, 255, 0.1);
+  padding: 1px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.commit-message {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vscode-foreground, #cccccc);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Commit meta row */
+.commit-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground, #999);
+}
+
+.commit-date {
+  opacity: 0.8;
+}
+
+.commit-files-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.commit-files-count .file-icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0.7;
+}
+
+/* Expand chevron */
+.commit-expand {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vscode-descriptionForeground, #999);
+  transition: transform 0.2s, color 0.12s;
+  margin-top: 1px;
+}
+
+.commit-expand svg {
+  width: 14px;
+  height: 14px;
+}
+
+.commit-item.expanded .commit-expand {
+  transform: rotate(90deg);
+  color: var(--vscode-foreground, #cccccc);
+}
+
+/* ---- File diff list (expanded) ---- */
+
+.commit-files {
+  display: none;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--vscode-widget-border, #333333);
+}
+
+.commit-item.expanded .commit-files {
+  display: block;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+
+.file-row:hover {
+  background: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.04));
+}
+
+.file-path {
+  flex: 1;
+  font-size: 12px;
+  font-family: var(--vscode-editor-font-family, 'Cascadia Code', 'Fira Code', monospace);
+  color: var(--vscode-foreground, #cccccc);
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* Addition/deletion counts */
+.file-stats {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: var(--vscode-editor-font-family, 'Cascadia Code', 'Fira Code', monospace);
+}
+
+.stat-add {
+  color: var(--vscode-terminal-ansiGreen, #4ec9b0);
+}
+
+.stat-del {
+  color: var(--vscode-terminal-ansiRed, #f14c4c);
+}
+
+/* Open Diff button */
+.diff-btn {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--vscode-button-background, #0e639c);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--vscode-button-background, #0e639c);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+  transition: background 0.12s, color 0.12s;
+  opacity: 0;
+}
+
+.file-row:hover .diff-btn {
+  opacity: 1;
+}
+
+.diff-btn:hover {
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+/* Loading indicator for file diffs */
+.files-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground, #999);
+  font-style: italic;
+}
+
+.files-loading .spinner {
+  width: 16px;
+  height: 16px;
+  border-width: 1.5px;
+}
+
+/* ---- Scrollbar (match VS Code) ---- */
+
+.timeline-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.timeline-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timeline-container::-webkit-scrollbar-thumb {
+  background: var(--vscode-scrollbarSlider-background, rgba(121, 121, 121, 0.4));
+  border-radius: 4px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground, rgba(121, 121, 121, 0.7));
+}

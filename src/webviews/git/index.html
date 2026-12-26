@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+  <title>Git Changelog</title>
+  <link rel="stylesheet" href="{{styleUri}}">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1 class="header-title">Git Changelog</h1>
+    <button id="refresh-btn" class="icon-btn" title="Refresh">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M13.65 2.35A8 8 0 1 0 16 8h-2a6 6 0 1 1-1.76-4.24L10 6h6V0l-2.35 2.35z" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Timeline container -->
+  <div class="timeline-container">
+    <!-- Empty state (default) -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+          <path d="M24 12v14l8 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="empty-title">No commits yet</div>
+      <div class="empty-subtitle">Commit history will appear here once changes are committed.</div>
+    </div>
+
+    <!-- Loading state -->
+    <div id="loading-state" class="loading-state hidden">
+      <div class="spinner"></div>
+      <div class="loading-text">Loading commits...</div>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-state" class="error-state hidden">
+      <div class="error-icon">&#9888;</div>
+      <div class="error-message" id="error-message"></div>
+    </div>
+
+    <!-- Commit list -->
+    <div id="commit-list" class="commit-list hidden">
+      <!-- Commits populated by JS -->
+    </div>
+  </div>
+
+  <script src="{{scriptUri}}"></script>
+</body>
+</html>

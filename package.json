@@ -1,0 +1,275 @@
+{
+  "name": "knowledge-opencode",
+  "displayName": "Knowledge+OpenCode",
+  "description": "Knowledge base with AI discussion, search, and OpenCode project integration",
+  "version": "0.1.0",
+  "publisher": "knowledge-opencode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yidinghan/knowledge-opencode"
+  },
+  "bugs": {
+    "url": "https://github.com/yidinghan/knowledge-opencode/issues"
+  },
+  "homepage": "https://github.com/yidinghan/knowledge-opencode",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Education",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "knowledgeOpencode.newNote",
+        "title": "Knowledge: New Note"
+      },
+      {
+        "command": "knowledgeOpencode.createProject",
+        "title": "Knowledge: Create OpenCode Project from Note"
+      },
+      {
+        "command": "knowledgeOpencode.toggleAIChat",
+        "title": "Knowledge: Toggle AI Chat"
+      },
+      {
+        "command": "knowledgeOpencode.switchContext",
+        "title": "Knowledge: Switch Context"
+      },
+      {
+        "command": "knowledgeOpencode.toggleSearch",
+        "title": "Knowledge: Toggle Search"
+      },
+      {
+        "command": "knowledgeOpencode.syncProject",
+        "title": "Knowledge: Sync Project"
+      },
+      {
+        "command": "knowledgeOpencode.showGitChanges",
+        "title": "Knowledge: Git Changelog"
+      },
+      {
+        "command": "knowledgeOpencode.openFile",
+        "title": "Knowledge: Open File"
+      },
+      {
+        "command": "knowledgeOpencode.kbTree.newNote",
+        "title": "New Note",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "knowledgeOpencode.kbTree.newFolder",
+        "title": "New Folder",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "knowledgeOpencode.kbTree.delete",
+        "title": "Delete",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "knowledgeOpencode.kbTree.rename",
+        "title": "Rename",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "knowledgeOpencode.kbTree.linkToOpenCode",
+        "title": "Link to OpenCode",
+        "icon": "$(link)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "knowledgeOpencode.newNote",
+        "key": "ctrl+alt+n"
+      },
+      {
+        "command": "knowledgeOpencode.createProject",
+        "key": "ctrl+alt+p"
+      },
+      {
+        "command": "knowledgeOpencode.toggleAIChat",
+        "key": "ctrl+alt+l"
+      },
+      {
+        "command": "knowledgeOpencode.toggleSearch",
+        "key": "ctrl+alt+f"
+      },
+      {
+        "command": "knowledgeOpencode.switchContext",
+        "key": "ctrl+alt+oem_3"
+      },
+      {
+        "command": "knowledgeOpencode.syncProject",
+        "key": "ctrl+alt+y"
+      },
+      {
+        "command": "knowledgeOpencode.showGitChanges",
+        "key": "ctrl+alt+g"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "knowledgeOpencode.kbTree.newNote",
+          "when": "view == knowledgeOpencode.kbTree",
+          "group": "inline"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.newFolder",
+          "when": "view == knowledgeOpencode.kbTree && viewItem == kbFolder",
+          "group": "inline"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.rename",
+          "when": "view == knowledgeOpencode.kbTree",
+          "group": "1_modification"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.delete",
+          "when": "view == knowledgeOpencode.kbTree",
+          "group": "2_destructive"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.linkToOpenCode",
+          "when": "view == knowledgeOpencode.kbTree && viewItem == kbFile",
+          "group": "3_links"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "knowledgeOpencode.openFile",
+          "when": "false"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.newNote",
+          "when": "false"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.newFolder",
+          "when": "false"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.delete",
+          "when": "false"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.rename",
+          "when": "false"
+        },
+        {
+          "command": "knowledgeOpencode.kbTree.linkToOpenCode",
+          "when": "false"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "knowledgeOpencode.kbTree",
+          "name": "Knowledge Base"
+        }
+      ],
+      "knowledgeOpencode.sidebar": [
+        {
+          "type": "webview",
+          "id": "knowledgeOpencode.unifiedSidebar",
+          "name": "Project"
+        },
+        {
+          "type": "webview",
+          "id": "knowledgeOpencode.backlinksPanel",
+          "name": "Backlinks"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "knowledgeOpencode.sidebar",
+          "title": "Knowledge+OpenCode",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Knowledge+OpenCode",
+      "properties": {
+        "knowledgeOpencode.knowledgeBaseRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Path to knowledge base directory"
+        },
+        "knowledgeOpencode.opencodeServerUrl": {
+          "type": "string",
+          "default": "http://localhost:4096",
+          "description": "OpenCode HTTP API server URL"
+        },
+        "knowledgeOpencode.metasoApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "秘塔AI API Key",
+          "isSecret": true
+        },
+        "knowledgeOpencode.alphaxivApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "alphaXiv API Key (optional)",
+          "isSecret": true
+        },
+        "knowledgeOpencode.projectRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Path to create OpenCode projects"
+        },
+        "knowledgeOpencode.aiModel": {
+          "type": "string",
+          "default": "ksyun/deepseek-v4-pro",
+          "description": "AI model for discussions"
+        },
+        "knowledgeOpencode.syncInterval": {
+          "type": "number",
+          "default": 5000,
+          "description": "Sync polling interval in milliseconds"
+        },
+        "knowledgeOpencode.maxNoteSize": {
+          "type": "number",
+          "default": 1048576,
+          "description": "Maximum note file size in bytes (1MB)"
+        },
+        "knowledgeOpencode.autoStartOpencode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start opencode serve when extension activates"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "tsc -p ./",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "@types/vscode": "^1.85.0",
+    "@types/xml2js": "^0.4.14",
+    "@vscode/test-electron": "^2.3.8",
+    "graphology": "^0.26.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "dependencies": {
+    "simple-git": "^3.36.0",
+    "xml2js": "^0.6.2"
+  }
+}

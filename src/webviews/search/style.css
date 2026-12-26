@@ -1,0 +1,443 @@
+/* =========================================================================
+   Search Results — VS Code Webview Styles
+   Design tokens: VS Code CSS variables (consistent with chat/style.css)
+   ========================================================================= */
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground, #cccccc);
+  background: var(--vscode-editor-background, #1e1e1e);
+}
+
+/* Layout: flex column */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Tab bar ---- */
+
+.tab-bar {
+  display: flex;
+  gap: 0;
+  background: var(--vscode-editorWidget-background, #252526);
+  border-bottom: 1px solid var(--vscode-widget-border, #333333);
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+
+.tab {
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--vscode-descriptionForeground, #999);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  position: relative;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.tab.active {
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--vscode-focusBorder, #007acc);
+  border-radius: 1px 1px 0 0;
+}
+
+/* ---- Search input area ---- */
+
+.search-area {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vscode-widget-border, #333333);
+  background: var(--vscode-editorWidget-background, #252526);
+  flex-shrink: 0;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--vscode-input-border, #3c3c3c);
+  border-radius: 6px;
+  padding: 0 10px;
+  background: var(--vscode-input-background, #3c3c3c);
+  transition: border-color 0.15s;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--vscode-focusBorder, #007acc);
+}
+
+.search-icon {
+  flex-shrink: 0;
+  color: var(--vscode-input-placeholderForeground, #888);
+}
+
+#search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--vscode-input-foreground, #cccccc);
+  font-family: inherit;
+  font-size: inherit;
+  padding: 8px 0;
+  outline: none;
+  min-width: 0;
+}
+
+#search-input::placeholder {
+  color: var(--vscode-input-placeholderForeground, #888);
+}
+
+.search-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.search-btn:hover {
+  background: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+.search-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- Results container ---- */
+
+.results-container {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ---- Empty state ---- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 32px;
+  opacity: 0.6;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.empty-subtitle {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground, #999);
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+/* ---- Loading state ---- */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+}
+
+.loading-state.hidden {
+  display: none;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--vscode-widget-border, #333333);
+  border-top-color: var(--vscode-focusBorder, #007acc);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground, #999);
+  font-style: italic;
+}
+
+/* ---- Error state ---- */
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 32px;
+  gap: 10px;
+}
+
+.error-state.hidden {
+  display: none;
+}
+
+.error-icon {
+  font-size: 28px;
+  color: var(--vscode-inputValidation-warningForeground, #ffcc00);
+}
+
+.error-message {
+  font-size: 13px;
+  color: var(--vscode-foreground, #cccccc);
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+.retry-btn {
+  padding: 4px 14px;
+  border: 1px solid var(--vscode-button-background, #0e639c);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vscode-button-background, #0e639c);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.retry-btn:hover {
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+/* ---- Results list ---- */
+
+.results-list {
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.results-list.hidden {
+  display: none;
+}
+
+/* ---- Result card ---- */
+
+.result-card {
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.1s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-card:hover {
+  background: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.04));
+}
+
+.result-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.result-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vscode-textLink-foreground, #3794ff);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.result-card:hover .result-title {
+  text-decoration: underline;
+}
+
+.result-snippet {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground, #999);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.result-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* Source badges */
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.source-badge.metaso {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.source-badge.alphaxiv {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+.source-badge.arxiv {
+  background: rgba(234, 88, 12, 0.15);
+  color: #fb923c;
+  border: 1px solid rgba(234, 88, 12, 0.25);
+}
+
+.result-date {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground, #999);
+  opacity: 0.7;
+}
+
+.result-url {
+  font-size: 11px;
+  color: var(--vscode-textLink-foreground, #3794ff);
+  opacity: 0.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+/* Save button — visible on hover */
+.save-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  border: 1px solid var(--vscode-button-background, #0e639c);
+  border-radius: 3px;
+  background: var(--vscode-editorWidget-background, #252526);
+  color: var(--vscode-button-background, #0e639c);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.result-card:hover .save-btn {
+  opacity: 1;
+}
+
+.save-btn:hover {
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+.save-btn.saved {
+  opacity: 1;
+  background: var(--vscode-terminal-ansiGreen, #4ec9b0);
+  border-color: var(--vscode-terminal-ansiGreen, #4ec9b0);
+  color: var(--vscode-editor-background, #1e1e1e);
+  cursor: default;
+}
+
+/* ---- Result count ---- */
+
+.result-count {
+  padding: 4px 14px;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground, #999);
+  border-bottom: 1px solid var(--vscode-widget-border, #333333);
+}
+
+/* ---- Scrollbar (match VS Code) ---- */
+
+.results-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.results-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.results-container::-webkit-scrollbar-thumb {
+  background: var(--vscode-scrollbarSlider-background, rgba(121, 121, 121, 0.4));
+  border-radius: 4px;
+}
+
+.results-container::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground, rgba(121, 121, 121, 0.7));
+}

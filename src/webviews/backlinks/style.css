@@ -1,0 +1,148 @@
+/* Backlinks Panel – uses VS Code CSS variables for native theming */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground, #cccccc);
+  background: var(--vscode-sideBar-background, #252526);
+  padding: 0;
+  overflow-y: auto;
+}
+
+/* ── Note Header ──────────────────────────────────────────────────────────── */
+
+#note-header {
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border, transparent);
+}
+
+#note-title {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--vscode-foreground, #cccccc);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+#note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.tag-badge {
+  display: inline-block;
+  font-size: 0.8em;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--vscode-badge-background, #4d4d4d);
+  color: var(--vscode-badge-foreground, #ffffff);
+  line-height: 1.6;
+}
+
+/* ── Section Headings ─────────────────────────────────────────────────────── */
+
+.section-heading {
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vscode-sideBarSectionHeader-foreground, #999999);
+  padding: 10px 16px 4px;
+}
+
+/* ── Backlinks List ───────────────────────────────────────────────────────── */
+
+#backlinks-list,
+#ghosts-list {
+  list-style: none;
+}
+
+.backlink-item {
+  padding: 6px 16px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.backlink-item:hover {
+  background: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.06));
+  border-left-color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.backlink-source {
+  font-weight: 600;
+  color: var(--vscode-textLink-foreground, #3794ff);
+  font-size: 0.95em;
+}
+
+.backlink-context {
+  font-size: 0.85em;
+  color: var(--vscode-descriptionForeground, #999999);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Ghost Links ──────────────────────────────────────────────────────────── */
+
+.ghost-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 16px;
+  border-left: 2px dashed var(--vscode-textLink-foreground, #3794ff);
+  opacity: 0.7;
+}
+
+.ghost-label {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--vscode-descriptionForeground, #999999);
+}
+
+.ghost-create-btn {
+  font-size: 0.8em;
+  padding: 2px 10px;
+  border: 1px solid var(--vscode-textLink-foreground, #3794ff);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--vscode-textLink-foreground, #3794ff);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.ghost-create-btn:hover {
+  background: var(--vscode-textLink-foreground, #3794ff);
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+/* ── Empty State ──────────────────────────────────────────────────────────── */
+
+#empty-state {
+  display: none;
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--vscode-descriptionForeground, #999999);
+  font-style: italic;
+}
+
+#empty-state.visible {
+  display: block;
+}
+
+/* ── Visibility Helpers ───────────────────────────────────────────────────── */
+
+#note-header.hidden,
+#backlinks-section.hidden,
+#ghosts-section.hidden {
+  display: none;
+}

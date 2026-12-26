@@ -1,0 +1,18 @@
+src
+tsconfig.json
+.git
+.omo
+.vscodeignore
+vitest.config.ts
+config.json
+dist/__tests__
+dist/**/*.d.ts
+dist/**/*.js.map
+
+# Dev-only packages (keep simple-git, xml2js, sax, xmlbuilder for production)
+!node_modules/simple-git
+!node_modules/@simple-git
+!node_modules/@kwsites
+!node_modules/xml2js
+!node_modules/sax
+!node_modules/xmlbuilder
